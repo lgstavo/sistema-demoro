@@ -1,4 +1,4 @@
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route, Navigate } from 'react-router-dom';
 import Login from './pages/Login';
 import Register from './pages/Register';
 import Home from './pages/Home';
@@ -21,16 +21,17 @@ function App() {
         <Route 
           path="/morador" 
           element={
-            <PrivateRoute>
+            <PrivateRoute role ={["morador", "admin"]}>
               <MoradorPage />
             </PrivateRoute>} />
         <Route 
           path="/admin" 
           element={
-            <PrivateRoute>
+            <PrivateRoute role={["admin"]}>
               <Admin />
             </PrivateRoute>
           }/>
+        <Route path="*" element={<Navigate to="/home" replace />} />
       </Routes>
     </div>
   );

@@ -1,19 +1,20 @@
-import { useState } from 'react';
+import { useState, useContext } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import api from '../services/api.js';
 import Header from '../components/Header.jsx';
 import '../base.css';
+import sha256 from '../utils/hash.jsx';
+import {AuthContext} from '../context/AuthContext.jsx'; 
 
 const Login = () => {
-  // 1. Estados para guardar o que é digitado
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
 
-  // Estados da interface
   const [mostrarSenha, setMostrarSenha] = useState(false);
   const [erro, setErro] = useState('');
 
-  const navigate = useNavigate(); // Hook para mudar de página
+
+  const { signIn } = useContext(AuthContext);
+  const navigate = useNavigate();
 
   const handleSubmit = async (e) => {
     e.preventDefault(); // Não deixa a página recarregar
@@ -27,24 +28,17 @@ const Login = () => {
 
     try {
       // 2. O pedido para o backend
-      const response = await api.post('/auth/login', {
-        email: email,
-        password: password
-      });
-
-      // 3. A resposta (o token)
-      const token = response.data.token;
-      const userId = response.data.user_id;
-
-      // 4. Guardando no localStorage
-      localStorage.setItem('token', token);
-      localStorage.setItem('userId', userId);
-
-      // 5. Redirecionar para a área logada
-      navigate('/morador');
+      const user = await signIn(
+          email,
+          await sha256(password)
+      );
+      if(user.role === 'admin'){
+          navigate('/admin', {replace:true});
+      }else{
+        navigate('/morador', {replace:true});
+      }
 
     } catch (error) {
-      console.log(error);
       setErro(error.response?.data?.msg || 'E-mail ou senha inválidos.');
     }
   };

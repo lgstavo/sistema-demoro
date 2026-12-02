@@ -36,7 +36,8 @@ router.post('/', async (req, res) => {
         tarefa: req.body.tarefa,
         dia: req.body.dia,
         horario: req.body.horario,
-        responsavel: req.body.responsavel
+        responsavel: req.body.responsavel,
+        criadoPor: req.body.criadoPor
     });
 
     try {
