@@ -739,9 +739,6 @@ font-size: clamp(32px, 8vw, 50px);
 .box-tarefas span {
     font-size: clamp(1rem, 1vw, 1.25rem); 
 }
-.checkbox-tarefa{
-
-}
 
 .titulo-admin{
     font-family: 'AbsolutHandwritten';

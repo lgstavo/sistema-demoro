@@ -2,6 +2,7 @@ const express = require('express');
 const router = express.Router();
 const bcrypt = require('bcrypt');
 const jwt = require('jsonwebtoken');
+const mongoose = require('mongoose');
 
 const User = require('../models/User.js');
 
@@ -34,6 +35,7 @@ router.post('/register', async (req, res) => {
             name,
             email,
             password: passwordHash,
+            role: "morador"
         });
 
         // 5. Salvar no Banco
@@ -75,15 +77,10 @@ router.post('/login', async (req, res) => {
         // 4. Gerar o Token
         const secret = process.env.SECRET;
         
-        const token = jwt.sign(
-            { 
-                id: user._id, 
-            },
-            secret,
-        );
+        const token = jwt.sign({id: user._id, role: user.role,}, secret, {expiresIn: "1h"});
 
         // 5. Retornar sucesso com o token
-        res.status(200).json({ msg: "Autenticação realizada com sucesso", token, user_id: user._id });
+        res.status(200).json({ msg: "Autenticação realizada com sucesso", token, user:{id:user._id, role: user.role, name: user.name, email: user.email,}});
 
     } catch(err){
         console.log(err);
@@ -100,25 +97,36 @@ function checkToken(req, res, next) {
     }
 
     try {
-        const secret = process.env.SECRET;
-        jwt.verify(token, secret); // Verifica se o token é original
-        next(); // Se estiver tudo ok, deixa passar para a rota
+        req.user = jwt.verify(token, process.env.SECRET);
     } catch (error) {
-        res.status(400).json({ msg: "Token inválido!" });
+        return res.status(401).json({ msg: "Token inválido!" });
     }
+
+    next();
 }
 
 router.get('/user/:id', checkToken, async (req, res) => {
     const id = req.params.id;
 
-    // Busca o usuário pelo ID, mas remove a senha da resposta (-password)
-    const user = await User.findById(id, '-password');
-
-    if (!user) {
-        return res.status(404).json({ msg: "Usuário não encontrado!" });
+    if (req.user.id !== id && req.user.role !== 'admin'){
+        return res.status(403).json({msg: "Você não tem permissão para essa consulta."}) 
     }
 
-    res.status(200).json({ user });
+    try{
+        if(!mongoose.isValidObjectId(id)){
+            return res.status(404).json({msg: "Usuário não encontrado"});
+        }
+        const user = await User.findById(id, '-password');
+        if (!user) {
+                return res.status(404).json({ msg: "Usuário não encontrado!" });
+        }
+        res.status(200).json({ user });
+    }
+    catch (err){
+        console.log(err);
+        return res.status(500).json({msg: "Erro no servidor!"});
+    }
+
 });
 
 module.exports = router;

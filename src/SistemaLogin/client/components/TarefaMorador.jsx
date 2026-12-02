@@ -9,7 +9,6 @@ const TarefaMorador = () => { // Removi o destruct vazio ({ })
   useEffect(() => {
     const fetchTasks = async () => {
         try {
-            // CORREÇÃO 1: O nome da rota deve ser igual ao do server.js (/tarefas)
             const response = await api.get('/tarefas');
             setLista(response.data);
         } catch (error) {
@@ -21,7 +20,6 @@ const TarefaMorador = () => { // Removi o destruct vazio ({ })
 
   const handleToggleTask = async (idParaMudar) => {
       try {
-          // Atualiza visualmente primeiro
           const novaLista = lista.map((item) => {
               if (item._id === idParaMudar) { 
                   return { ...item, isDone: !item.isDone };
@@ -30,7 +28,6 @@ const TarefaMorador = () => { // Removi o destruct vazio ({ })
           });
           setLista(novaLista);
 
-          // CORREÇÃO 2: Manda para a rota correta (/tarefas)
           await api.patch(`/tarefas/${idParaMudar}`);
 
       } catch (error) {

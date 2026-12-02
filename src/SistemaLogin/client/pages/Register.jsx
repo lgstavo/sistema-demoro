@@ -3,6 +3,8 @@ import { useNavigate, Link } from 'react-router-dom';
 import api from '../services/api';
 import Header from '../components/Header.jsx';
 import '../base.css';
+import sha256 from '../utils/hash.jsx';
+
 
 const Register = () => {
   const [formData, setFormData] = useState({
@@ -43,8 +45,8 @@ const Register = () => {
       await api.post('/auth/register', {
         name: formData.name,
         email: formData.email,
-        password: formData.password,
-        confirmPassword: formData.confirmPassword
+        password: await sha256(formData.password),
+        confirmPassword: await sha256(formData.confirmPassword)
       });
 
       alert('Cadastro realizado com sucesso! Agora é só entrar.');
