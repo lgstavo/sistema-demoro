@@ -7,7 +7,6 @@ const Admin = () => {
     const [dia, setDia] = useState(''); 
     const [horario, setHorario] = useState('');
     const [responsavel, setResponsavel] = useState('');
-    const [criadoPor, setCriador] = useState('');
     const [lista, setLista] = useState([]);
 
     useEffect(() => {
@@ -45,7 +44,7 @@ const Admin = () => {
             return;
         }
         try {
-            await api.post('/tarefas', { tarefa, dia, horario, responsavel, criadoPor });
+            await api.post('/tarefas', { tarefa, dia, horario, responsavel });
             
             alert("Tarefa adicionada!");
             
@@ -53,7 +52,6 @@ const Admin = () => {
             setDia(''); 
             setHorario(''); 
             setResponsavel('');
-            setCriador('');
             
             carregarTarefas();
         } catch (error) {

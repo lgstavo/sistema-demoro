@@ -3,8 +3,8 @@ const router = express.Router();
 const bcrypt = require('bcrypt');
 const jwt = require('jsonwebtoken');
 const mongoose = require('mongoose');
-
 const User = require('../models/User.js');
+const {checkToken} = require('../middlewares/autenticacao');
 
 router.post('/register', async (req, res) => {
     
@@ -77,7 +77,7 @@ router.post('/login', async (req, res) => {
         // 4. Gerar o Token
         const secret = process.env.SECRET;
         
-        const token = jwt.sign({id: user._id, role: user.role,}, secret, {expiresIn: "1h"});
+        const token = jwt.sign({id: user._id, role: user.role,  name:user.name,}, secret, {expiresIn: "1h"});
 
         // 5. Retornar sucesso com o token
         res.status(200).json({ msg: "Autenticação realizada com sucesso", token, user:{id:user._id, role: user.role, name: user.name, email: user.email,}});
@@ -87,23 +87,6 @@ router.post('/login', async (req, res) => {
         res.status(500).json({msg: "Erro no servidor!"});
     }
 });
-
-function checkToken(req, res, next) {
-    const authHeader = req.headers['authorization'];
-    const token = authHeader && authHeader.split(' ')[1]; // Pega só o token, tira a palavra "Bearer"
-
-    if (!token) {
-        return res.status(401).json({ msg: "Acesso negado!" });
-    }
-
-    try {
-        req.user = jwt.verify(token, process.env.SECRET);
-    } catch (error) {
-        return res.status(401).json({ msg: "Token inválido!" });
-    }
-
-    next();
-}
 
 router.get('/user/:id', checkToken, async (req, res) => {
     const id = req.params.id;

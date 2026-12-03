@@ -3,7 +3,7 @@ import CheckboxComponent from './CheckboxComponent';
 
 const Tarefa = ({ data, onToggle }) => {
     const { _id, tarefa, dia, horario, responsavel, isDone } = data;
-    
+
     const formatarData = (dataString) => {
         if(!dataString) return "";
         const [ano, mes, dia] = dataString.split('-');
@@ -11,6 +11,7 @@ const Tarefa = ({ data, onToggle }) => {
     }
       
     return (
+
       <div className="container-tarefa">
         <div className='box-tarefas'>
             <span>

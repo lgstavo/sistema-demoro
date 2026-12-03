@@ -1,6 +1,9 @@
 const express = require('express');
 const router = express.Router();
 const Tarefas = require('../models/Tarefas'); // O Modelo (A Classe)
+const {checkToken, exigirPapel} = require('../middlewares/autenticacao');
+
+router.use(checkToken);
 
 // 1. Pegar todas as tarefas (GET)
 router.get('/', async (req, res) => {
@@ -31,13 +34,13 @@ router.patch('/:id', async (req, res) => {
 });
 
 // 3. Criar tarefa (POST)
-router.post('/', async (req, res) => {
+router.post('/', exigirPapel('admin'), async (req, res) => {
     const novaTarefa = new Tarefas({
         tarefa: req.body.tarefa,
         dia: req.body.dia,
         horario: req.body.horario,
         responsavel: req.body.responsavel,
-        criadoPor: req.body.criadoPor
+        criadoPor: req.user.name
     });
 
     try {
@@ -49,7 +52,7 @@ router.post('/', async (req, res) => {
 });
 
 // 4. Deletar tarefa (DELETE)
-router.delete('/:id', async (req, res) => {
+router.delete('/:id', exigirPapel('admin'), async (req, res) => {
     try {
         await Tarefas.findByIdAndDelete(req.params.id);
         res.json({ message: 'Tarefa deletada com sucesso' });
