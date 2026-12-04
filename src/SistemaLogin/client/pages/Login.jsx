@@ -85,14 +85,13 @@ const Login = () => {
                   type="button"
                   aria-pressed={mostrarSenha}
                   onClick={() => setMostrarSenha(!mostrarSenha)}
-                  className="absolute right-1 top-1/2 -translate-y-1/2 rounded-lg px-3 py-1 text-sm text-[#1c21b8] hover:bg-[#eef1ff] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#1c21b8]"
+                  className="absolute right-1 top-1/3 translate-y-1/2 rounded-lg px-3 text-sm text-[#1c21b8] hover:bg-[#eef1ff] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#1c21b8]"
                 >
                   {mostrarSenha ? 'Ocultar' : 'Mostrar'}
                 </button>
               </div>
             </div>
 
-            {/* ERRO: só aparece quando "erro" tem texto */}
             {erro && (
               <p
                 role="alert"

@@ -11,7 +11,6 @@ import {AuthContext} from '../context/AuthContext.jsx';
 function MoradorPage (){
     const [menuAtivo, setMenuAtivo] = useState(false);
 
-    // Função para fechar o menu ao clicar em um link
     const fecharMenu = () => setMenuAtivo(false);
     const { user, signOut } = useContext(AuthContext);
     const navigate = useNavigate()
