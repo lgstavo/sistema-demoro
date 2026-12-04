@@ -85,88 +85,82 @@ const Admin = () => {
     }
 
     return (
-        <div className="fundo-login pagina-admin">
+        <div className="bg-white min-h-[100vh] w-full flex flex-col border-box overflow-y-auto p-5 items-center lg:justify-start lg:pt-20">
             
-            <div className="hero-section hero-admin">
-                <span className="titulo-login">Painel Admin</span>
-                <p className="subtitulo-admin">Adicionar nova tarefa</p>
+            <div className="hero-section p-10 border border-solid border-[#eee] rounded-x1 shadow-[0_4px_12px_rgba(0,0,0,0.1)]">
+                <span className="flex justify-center items-center font-[AbsolutHandwritten] text-azul-demoro text-[7vw] lg:text-[3vw]">Painel Admin</span>
+                <p className="font-[Absolut] text-azul-demoro mb-5 flex justify-center">Adicionar nova tarefa</p>
 
-                <form onSubmit={handleAddTask} className="formulario-login form-admin">
+                <form onSubmit={handleAddTask} className="flex flex-col gap-3 w-full max-w-full">
                     <input 
                         type="text" 
                         placeholder="Descrição da Tarefa" 
                         value={tarefa}
                         onChange={e => setTarefa(e.target.value)}
-                        className="input-padrao"
+                        className="p-3 border-2 border-solid border-azul-demoro outline-none text-[1rem]"
                     />
                     
-                    <div style={{display: 'flex', gap: '10px'}}>
+                    <div className="flex w-full gap-2">
                         <input 
                             type="date" 
                             value={dia}
                             onChange={e => setDia(e.target.value)}
-                            className="input-padrao"
-                            style={{flex: 1}} 
+                            className="p-3 border-2 border-solid border-azul-demoro outline-none text-[1rem]"
                         />
                         <input 
                             type="time" 
                             value={horario}
                             onChange={e => setHorario(e.target.value)}
-                            className="input-padrao"
-                            style={{flex: 1}}
+                            className="p-3 border-2 border-solid border-azul-demoro outline-none text-[1rem]"
                         />
                     </div>
 
                     <select 
                         value={responsavel}
                         onChange={e => setResponsavel(e.target.value)}
-                        className="input-padrao"
-                        style={{ backgroundColor: 'white' }}
+                        className="p-3 border-2 border-solid border-azul-demoro outline-none text-[1rem]"
                     >
                         <option value="" disabled>Selecione o responsável</option>
                         <option value="021">021</option>
                         <option value="022">022</option>
                         <option value="023">023</option>
                         <option value="024">024</option>
+                        <option value="025">025</option>
                         <option value="Bixos">Bixos</option>
                     </select>
                     
-                    <button type="submit" className="botao-entrar">ADICIONAR TAREFA</button>
+                    <button type="submit" className="p-3 bg-azul-demoro border-none cursor-pointer text-white text-[1rem] mt-2">ADICIONAR TAREFA</button>
                 </form>
 
-                <div className="divisor-admin"></div>
+                <div className="w-full h-[1px] bg-[#ccc] my-9"></div>
 
-                <span className="titulo-lista-admin">Gerenciar Tarefas</span>
+                <span className="font-[AbsolutHandwritten] text-[3rem] text-azul-demoro text-center mb-5">Gerenciar Tarefas</span>
                 
-                <div className="lista-admin-container">
+                <div>
                     {/* Verificação de segurança: Só faz o map se lista for um array */}
                     {Array.isArray(lista) && lista.map(item => (
-                        <div key={item._id} className="item-tarefa-admin">
-                            <div className="info-tarefa-admin">
-                                <strong>{item.tarefa}</strong>
-                                
-                                <small>
-                                    {/* Usa a função corrigida */}
+                        <div key={item._id} className="flex items-center justify-between rounded-[5px] border border-[#ccc] bg-[#f9f9f9] p-[15px] shadow-[0_2px_4px_rgba(0,0,0,0.05)]">
+                            <div className="text-left flex flex-col">
+                                <div className="inline-block flex-row">
+                                    <strong className="text-[1.1rem] text-[#333]">{item.tarefa}</strong>
+                                    
+                                    <span className={`${item.isDone ? 'text-[green]' : 'text-[orange]'} flex items-right font-bold text-[0.9rem] mt-1`}>
+                                        {item.isDone ? "✓ Concluída" : "⏳ Pendente"}
+                                    </span>
+                                </div>                                
+                                <small className="mt-1 text-[#659]" >
                                     {formatarDia(item.dia)} às {item.horario} • {item.responsavel}
                                 </small>
                                 
-                                <span style={{ 
-                                    color: item.isDone ? 'green' : 'orange', 
-                                    fontWeight: 'bold',
-                                    fontSize: '0.9rem',
-                                    marginTop: '5px'
-                                }}>
-                                    {item.isDone ? "✓ Concluída" : "⏳ Pendente"}
-                                </span>
                             </div>
                             
-                            <button onClick={compartilharTarefas} className="botao-secundario">
-                                Cobrar no Grupo 📣
+                            <button onClick={compartilharTarefas} className="border-1 mx-1 p-1 border-azul-demoro align-center flex justify-center rounded-lg cursor-pointer hover:opacity-30 transition-opacity duration-300 hover:text-azul-demoro">
+                                <span>Cobrar no Grupo 📣</span>
                             </button>
                             
                             <button 
                                 onClick={() => handleDelete(item._id)}
-                                className="botao-deletar-admin"
+                                className="bg-[#dc3545] text-white border-none w-[30px] h-[30px] cursor-pointer rounded-sm text-bold flex items-center justify-center hover:bg-[#9e1d2a] transition-colors duration-200"
                                 aria-label="Deletar tarefa"
                             >
                                 X
@@ -175,7 +169,7 @@ const Admin = () => {
                     ))}
                     
                     {/* Se a lista estiver vazia, mostra aviso */}
-                    {lista.length === 0 && <p style={{textAlign:'center', color:'#999'}}>Nenhuma tarefa cadastrada.</p>}
+                    {lista.length === 0 && <p className="text-center text-[#999]" >Nenhuma tarefa cadastrada.</p>}
                 </div>
 
             </div>

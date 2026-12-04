@@ -1,6 +1,6 @@
 const express = require('express');
 const router = express.Router();
-const Tarefas = require('../models/Tarefas'); // O Modelo (A Classe)
+const Tarefas = require('../models/Tarefas'); 
 const {checkToken, exigirPapel} = require('../middlewares/autenticacao');
 
 router.use(checkToken);
@@ -23,8 +23,10 @@ router.patch('/:id', async (req, res) => {
         if (!tarefaEncontrada) {
             return res.status(404).json({ message: 'Tarefa não encontrada' });
         }
-
         tarefaEncontrada.isDone = !tarefaEncontrada.isDone;
+        tarefaEncontrada.isDone ? 
+            tarefaEncontrada.feitoPor = req.user.name :
+            tarefaEncontrada.feitoPor = null;
         
         const updatedTarefa = await tarefaEncontrada.save();
         res.json(updatedTarefa);
